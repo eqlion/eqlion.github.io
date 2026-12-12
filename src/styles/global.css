@@ -24,10 +24,42 @@
     --cursor: #e95378;
     --dim: #aaafcc;
     --link: #ff7393;
+    --link-hover: #f075b5;
+    --selection: rgb(108 111 147 / 50%);
     --place: #29d398;
+    --accent: var(--place);
+    --marker: #777b9e;
+    --inline-code: var(--role);
     --role: #fab795;
     font-family: 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
     font-synthesis: style;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+        /* Horizon Bright UI and Bright Syntax — https://horizontheme.netlify.app/ */
+        --background: #fdf0ed;
+        --code-background: #fadad1;
+        --border: #f9cbbe;
+        --text: #1a1c23;
+        --heading: #16161c;
+        --cursor: #e73665;
+        --dim: #2e303e;
+        --link: #da103f;
+        --link-hover: #8931b9;
+        --selection: #f9cec3;
+        --place: #8931b9;
+        --accent: #1d8991;
+        --marker: #6c6f93;
+        --role: #af5427;
+        --inline-code: #8931b9;
+    }
+
+    /* The diagrams use light strokes on a transparent canvas. */
+    .diagram img {
+        filter: invert(1) hue-rotate(180deg);
+    }
 }
 
 * {
@@ -106,13 +138,13 @@ a {
 
 a:hover,
 a:focus-visible {
-    color: #f075b5;
+    color: var(--link-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 ::selection {
-    background: rgb(108 111 147 / 50%);
+    background: var(--selection);
 }
 
 :focus-visible {
@@ -163,11 +195,14 @@ a:focus-visible {
     font-weight: 700;
 }
 
+.company {
+    color: var(--place);
+}
+
 .prompt span:first-child,
-.company,
 .section-header h2::before,
 .terminal-list li::marker {
-    color: var(--place);
+    color: var(--accent);
 }
 
 .columns {
@@ -289,12 +324,12 @@ a:focus-visible {
     top: 8px;
     width: 9px;
     height: 9px;
-    background: #777b9e;
+    background: var(--marker);
     box-shadow: 0 0 0 4px var(--background);
 }
 
 .experience-entry:first-of-type::before {
-    background: var(--place);
+    background: var(--accent);
 }
 
 .role-block {
@@ -525,7 +560,7 @@ a:focus-visible {
 .contents strong::before,
 .prose h2::before {
     content: './';
-    color: var(--place);
+    color: var(--accent);
 }
 
 .contents strong::after,
@@ -643,7 +678,7 @@ a:focus-visible {
 .prose :not(pre) > code {
     padding: 1px 4px;
     background: var(--code-background);
-    color: var(--role);
+    color: var(--inline-code);
 }
 
 .prose pre {
