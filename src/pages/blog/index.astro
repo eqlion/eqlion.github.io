@@ -5,13 +5,12 @@ import { formatPostDate, getPublishedPosts } from '../../lib/posts';
 const posts = await getPublishedPosts();
 ---
 
-<BaseLayout title="Blog — Nikolay Lapa" description="Writing by Nikolay Lapa">
-    <a class="back-link" href="/">~</a>
+<BaseLayout title="Blog — Nikolay Lapa" description="Writing by Nikolay Lapa" wide>
     <div class="page-heading">
         <h1>Blog</h1>
         <a href="/rss.xml">rss →</a>
     </div>
-    <div class="post-list">
+    <div class="post-list archive">
         {
             posts.map((post) => (
                 <a class="post-card" href={`/blog/${post.id}`}>

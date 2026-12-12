@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
 
 type Props = {
     title: string;
+    wide?: boolean;
     description?: string;
     image?: string;
     pageType?: 'website' | 'article';
@@ -14,6 +16,7 @@ const {
     title,
     description,
     image = '/social-card.png',
+    wide = false,
     pageType = 'website',
     publishedTime,
     structuredData,
@@ -66,7 +69,8 @@ const jsonLd = structuredData
         {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     </head>
     <body>
-        <main class="screen">
+        <main class:list={["screen", { wide }]}>
+            {wide && <SiteHeader />}
             <slot />
         </main>
     </body>

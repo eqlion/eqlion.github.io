@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogPreview from '../components/BlogPreview.astro';
+import ContactLinks from '../components/ContactLinks.astro';
 import ExperienceEntry from '../components/ExperienceEntry.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import {
@@ -34,69 +35,65 @@ const personData = {
     title={profile.name}
     description={profile.about[0]}
     structuredData={personData}
+    wide
 >
-    <section>
-        <header class="section-header">
+    <div class="intro columns">
+        <div>
             <h1>{profile.name}</h1>
-            <a href="/blog">blog →</a>
-        </header>
-        <p><strong>{profile.headline}</strong></p>
-        <p class="dim">{profile.location}</p>
-    </section>
+            <span class="dim">{profile.location}</span>
+        </div>
+        <div>
+            <p class="headline">{profile.headline}</p>
+            <ContactLinks />
+        </div>
+    </div>
 
-    <section>
-        <SectionHeader title="Contacts && Links" />
-        <nav class="contacts" aria-label="Contact links">
-            {
-                contacts.map((contact) => (
-                    <a href={contact.url} target="_blank" rel="noreferrer">
-                        {contact.label}
-                    </a>
-                ))
-            }
-        </nav>
-    </section>
+    <div class="columns">
+        <div>
+            <section id="experience">
+                <SectionHeader title="Experience" />
+                {experience.map((entry) => <ExperienceEntry entry={entry} />)}
+            </section>
 
-    <section>
-        <SectionHeader title="About" />
-        {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
+            <section>
+                <SectionHeader title="Selected Impact" />
+                <ul class="terminal-list">
+                    {selectedImpact.map((impact) => <li>{impact}</li>)}
+                </ul>
+            </section>
+        </div>
 
-    <section>
-        <SectionHeader title="Selected Impact" />
-        <ul class="terminal-list">
-            {selectedImpact.map((impact) => <li>{impact}</li>)}
-        </ul>
-    </section>
+        <div class="sidebar">
+            <BlogPreview />
 
-    <section>
-        <SectionHeader title="Experience" />
-        {experience.map((entry) => <ExperienceEntry entry={entry} />)}
-    </section>
+            <section>
+                <SectionHeader title="About" />
+                {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
 
-    <BlogPreview />
+            <section>
+                <SectionHeader title="Core Skills" />
+                <dl>
+                    {skills.map((skill) => (
+                        <>
+                            <dt>{skill.title} ::</dt>
+                            <dd>{skill.text}</dd>
+                        </>
+                    ))}
+                </dl>
+            </section>
 
-    <section>
-        <SectionHeader title="Education" />
-        <article class="experience-entry">
-            <div class="company-line">
-                <span class="company">{education.institution}</span><span>, </span>
-            </div>
-            <div class="role-block">
-                <strong class="role">{education.position}</strong>
+            <section>
+                <SectionHeader title="Education" />
+                <h3 class="company">{education.institution}</h3>
+                <div class="role">{education.position}</div>
                 <span class="dim">({educationPeriod})</span>
-            </div>
-        </article>
-    </section>
+            </section>
+        </div>
+    </div>
 
-    <section>
-        <SectionHeader title="Core Skills" />
-        <ul class="terminal-list">
-            {
-                skills.map((skill) => (
-                    <li><strong>{skill.title} :: <span>{skill.text}</span></strong></li>
-                ))
-            }
-        </ul>
-    </section>
+    <footer id="contact">
+        <SectionHeader title="Contacts && Links" href="#top" linkLabel="Back to top ↑" />
+        <ContactLinks />
+    </footer>
 </BaseLayout>

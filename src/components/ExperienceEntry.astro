@@ -10,28 +10,20 @@ const { entry } = Astro.props;
 const period = `${formatMonth(entry.start)}–${entry.end ? formatMonth(entry.end) : 'present'}`;
 ---
 
+{entry.company && (
+    <h3 class="company">
+        {entry.company}
+        {entry.companyUrl && (
+            <a href={entry.companyUrl} target="_blank" rel="noreferrer">
+                {new URL(entry.companyUrl).hostname.replace('www.', '')} ↗
+            </a>
+        )}
+    </h3>
+)}
 <article class="experience-entry">
-    <div class="company-line">
-        {
-            entry.company && (
-                <>
-                    <span class="company">{entry.company}</span>
-                    {entry.companyUrl && (
-                        <>
-                            <span>, </span>
-                            <a href={entry.companyUrl} target="_blank" rel="noreferrer">
-                                {new URL(entry.companyUrl).hostname.replace('www.', '')}
-                            </a>
-                            <span>, </span>
-                        </>
-                    )}
-                </>
-            )
-        }
-    </div>
     <div class="role-block">
-        <strong class="role">{entry.position}</strong>
+        <h4 class="role">{entry.position}</h4>
         <span class="dim">({period})</span>
     </div>
-    <p class="entry-notes">{entry.summary}</p>
+    <p>{entry.summary}</p>
 </article>

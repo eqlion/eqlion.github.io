@@ -1,0 +1,11 @@
+---
+import { contacts } from '../data/resume';
+---
+
+<nav class="contacts" aria-label="Contact links">
+    {contacts.map((contact) => (
+        <a href={contact.url} target="_blank" rel="noreferrer">
+            {contact.label} <span aria-hidden="true">↗</span>
+        </a>
+    ))}
+</nav>

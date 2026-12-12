@@ -11,7 +11,8 @@ export async function getStaticPaths() {
 
 type Props = { post: BlogPost };
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2);
 const canonical = new URL(`/blog/${post.id}/`, Astro.site);
 const publishedTime = post.data.date.toISOString();
 const articleData = {
@@ -36,16 +37,33 @@ const articleData = {
     pageType="article"
     publishedTime={publishedTime}
     structuredData={articleData}
+    wide
 >
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">~</a>
-        <span aria-hidden="true">/</span>
-        <a href="/blog">blog</a>
-    </nav>
-    <time class="post-date" datetime={formatPostDate(post.data.date)}>
-        {formatPostDate(post.data.date)}
-    </time>
-    <article class="prose">
-        <Content components={{ BlogImage }} />
-    </article>
+    <div class="reading-layout">
+        <div>
+            <div class="post-meta">
+                <a href="/blog">← Blog</a>
+                <time datetime={formatPostDate(post.data.date)}>
+                    {formatPostDate(post.data.date)}
+                </time>
+            </div>
+            <article class="prose">
+                <Content components={{ BlogImage }} />
+            </article>
+            <footer class="post-footer">
+                <a href="/blog">← all posts</a>
+                <a href="#top">Back to top ↑</a>
+            </footer>
+        </div>
+        {sections.length > 0 && (
+            <nav class="contents" aria-label="On this page">
+                <strong>On this page</strong>
+                <ol>
+                    {sections.map(({ slug, text }) => (
+                        <li><a href={`#${slug}`}>{text}</a></li>
+                    ))}
+                </ol>
+            </nav>
+        )}
+    </div>
 </BaseLayout>

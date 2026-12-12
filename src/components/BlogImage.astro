@@ -38,15 +38,17 @@ const isPhoto = src.format === 'jpg' || src.format === 'jpeg';
                 decoding="async"
             />
         ) : (
-            <img
-                class="blog-image"
-                src={src.src}
-                alt={alt}
-                width={src.width}
-                height={src.height}
-                loading="lazy"
-                decoding="async"
-            />
+            <a href={src.src} class="diagram" aria-label={`Open full size: ${alt}`}>
+                <img
+                    class="blog-image"
+                    src={src.src}
+                    alt={alt}
+                    width={src.width}
+                    height={src.height}
+                    loading="lazy"
+                    decoding="async"
+                />
+            </a>
         )
     }
     <figcaption>{caption}</figcaption>
